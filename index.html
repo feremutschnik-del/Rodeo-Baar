@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rodeo Bar & Pub in Kölliken - gemütliche Bar mit Sandwiches, Cordon Bleu, Drinks, Livemusik und Sportübertragungen." />
+  <title>Rodeo Bar & Pub - Kölliken</title>
+  <style>
+    :root {
+      --bg-dark: #0a0e27;
+      --bg-main: #0f1428;
+      --bg-card: #1a1f3a;
+      --bg-soft: #252d4a;
+      --primary: #ff4757;
+      --primary-hover: #ff3838;
+      --accent: #ffa502;
+      --accent-2: #00d4ff;
+      --text-main: #ffffff;
+      --text-muted: #c7c7c7;
+      --text-soft: #8f8f8f;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 40px rgba(255, 71, 87, 0.25);
+      --max-width: 1120px;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 71, 87, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    a {
+      color: inherit;
+    }
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .section {
+      padding: 80px 0;
+      position: relative;
+    }
+    .section-small {
+      padding: 55px 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      animation: slideInRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+    h1 {
+      font-size: clamp(2.6rem, 7vw, 5.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #ff4757, #ffa502, #00d4ff, #ff4757);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 8s ease infinite, slideInUp 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+      animation: slideInUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+    }
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    p {
+      color: var(--text-muted);
+      animation: fadeIn 1s ease 0.2s both;
+    }
+    .lead {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      max-width: 650px;
+      color: #eeeeee;
+    }
+    .muted {
+      color: var(--text-soft);
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 71, 87, 0.4), var(--shadow);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(255, 71, 87, 0.8), var(--shadow);
+      }
+    }
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+    /* Navigation */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(10, 14, 39, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 71, 87, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      animation: slideInRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.3s ease;
+    }
+    .logo:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #8b1e1e);
+      box-shadow: 0 0 30px rgba(255, 71, 87, 0.5), var(--shadow);
+      animation: float 3s ease-in-out infinite;
+      font-size: 1.8rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 8px 0;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn:hover::before {
+      left: 100%;
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.05);
+    }
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), #ff6b7a);
+      box-shadow: 0 15px 40px rgba(255, 71, 87, 0.3);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 20px 60px rgba(255, 71, 87, 0.6);
+    }
+    .btn-secondary {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(255, 165, 2, 0.1);
+      box-shadow: 0 0 30px rgba(255, 165, 2, 0.3);
+    }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #20ba5b);
+      color: #ffffff;
+      box-shadow: 0 15px 40px rgba(37, 211, 102, 0.3);
+    }
+    .btn-whatsapp:hover {
+      box-shadow: 0 20px 60px rgba(37, 211, 102, 0.6);
+    }
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 120px 0 70px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(10, 14, 39, 0.94) 0%, rgba(10, 14, 39, 0.72) 44%, rgba(10, 14, 39, 0.25) 100%),
+        url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=85") center / cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 180px;
+      background: linear-gradient(to bottom, transparent, var(--bg-main));
+      pointer-events: none;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 30% 30%, rgba(255, 71, 87, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 70% 70%, rgba(0, 212, 255, 0.1) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      color: #ffffff;
+      font-size: 0.92rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 165, 2, 0.4);
+      backdrop-filter: blur(12px);
+      animation: slideInUp 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.3s ease;
+    }
+    .badge:hover {
+      background: rgba(255, 165, 2, 0.15);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(255, 165, 2, 0.3);
+    }
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 34px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      min-height: 230px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        var(--bg-card);
+      border: 1px solid rgba(255, 165, 2, 0.2);
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: slideInUp 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .card:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+    .card:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 71, 87, 0.1), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px rgba(255, 71, 87, 0.25), var(--shadow);
+      border-color: rgba(255, 71, 87, 0.4);
+    }
+    .card:hover::after {
+      opacity: 1;
+    }
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      font-size: 1.7rem;
+      border-radius: 18px;
+      background: rgba(255, 71, 87, 0.15);
+      border: 1px solid rgba(255, 71, 87, 0.3);
+      transition: all 0.3s ease;
+    }
+    .card:hover .card-icon {
+      background: rgba(255, 71, 87, 0.3);
+      transform: scale(1.1) rotate(10deg);
+    }
+    .card p {
+      margin-bottom: 0;
+    }
+    /* Split Section */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 46px;
+      align-items: center;
+    }
+    .image-stack {
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+    .image-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 165, 2, 0.2);
+      position: relative;
+    }
+    .image-main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 71, 87, 0.1), rgba(0, 212, 255, 0.1));
+      z-index: 2;
+    }
+    .image-main img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .image-main:hover img {
+      transform: scale(1.05);
+    }
+    .floating-card {
+      position: absolute;
+      left: -22px;
+      bottom: -24px;
+      max-width: 260px;
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: rgba(10, 14, 39, 0.95);
+      border: 1px solid rgba(255, 165, 2, 0.3);
+      box-shadow: 0 20px 60px rgba(255, 71, 87, 0.2);
+      backdrop-filter: blur(14px);
+      animation: slideInUp 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+    }
+    .floating-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+    .floating-card p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 18px;
+      margin-top: 34px;
+    }
+    .gallery-item {
+      position: relative;
+      min-height: 260px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--bg-soft);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 165, 2, 0.2);
+      animation: slideInUp 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(2) { animation-delay: 0.1s; }
+    .gallery-item:nth-child(3) { animation-delay: 0.2s; }
+    .gallery-item:nth-child(4) { animation-delay: 0.3s; }
+    .gallery-item:nth-child(5) { animation-delay: 0.4s; }
+    .gallery-item.large {
+      grid-row: span 2;
+      min-height: 540px;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1) rotate(2deg);
+    }
+    .gallery-label {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 165, 2, 0.3);
+      transition: all 0.3s ease;
+    }
+    .gallery-item:hover .gallery-label {
+      background: rgba(255, 71, 87, 0.8);
+      transform: translateY(-5px);
+    }
+    /* Info Section */
+    .info-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 34px;
+    }
+    .panel {
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 165, 2, 0.2);
+      box-shadow: var(--shadow);
+      animation: slideInUp 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.3s ease;
+    }
+    .panel:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+    .panel:hover {
+      border-color: rgba(255, 71, 87, 0.4);
+      box-shadow: 0 30px 60px rgba(255, 71, 87, 0.15), var(--shadow);
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+    }
+    .hours-table tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.3s ease;
+    }
+    .hours-table tr:hover {
+      background: rgba(255, 165, 2, 0.08);
+    }
+    .hours-table tr:last-child {
+      border-bottom: none;
+    }
+    .hours-table td {
+      padding: 13px 0;
+      color: var(--text-muted);
+    }
+    .hours-table td:last-child {
+      text-align: right;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .contact-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 165, 2, 0.08);
+      border: 1px solid rgba(255, 165, 2, 0.15);
+      transition: all 0.3s ease;
+    }
+    .contact-item:hover {
+      background: rgba(255, 165, 2, 0.15);
+      border-color: rgba(255, 165, 2, 0.4);
+      transform: translateX(5px);
+    }
+    .contact-item span {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .contact-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+    .contact-item a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+    /* Map */
+    .map-wrap {
+      margin-top: 28px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 165, 2, 0.2);
+      box-shadow: var(--shadow);
+      animation: slideInUp 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+    }
+    .map-placeholder {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      padding: 36px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(10, 14, 39, 0.25), rgba(10, 14, 39, 0.85)),
+        url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1600&q=80") center / cover no-repeat;
+    }
+    .map-placeholder h3 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    /* CTA */
+    .cta {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 40px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, rgba(255, 71, 87, 0.95), rgba(123, 31, 31, 0.86)),
+        url("https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=1600&q=80") center / cover no-repeat;
+      box-shadow: 0 30px 80px rgba(255, 71, 87, 0.35);
+      border: 1px solid rgba(255, 165, 2, 0.2);
+      animation: slideInUp 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cta::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 165, 2, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .cta h2 {
+      max-width: 720px;
+      position: relative;
+      z-index: 2;
+    }
+    .cta p {
+      max-width: 640px;
+      color: rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 2;
+    }
+    /* Footer */
+    .footer {
+      padding: 38px 0;
+      background: var(--bg-dark);
+      border-top: 1px solid rgba(255, 165, 2, 0.2);
+      color: var(--text-soft);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .footer a:hover {
+      color: var(--accent);
+    }
+    /* Responsive */
+    @media (max-width: 940px) {
+      .grid,
+      .split,
+      .info-panel {
+        grid-template-columns: 1fr;
+      }
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gallery-item.large {
+        grid-column: span 2;
+        min-height: 420px;
+      }
+      .floating-card {
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        max-width: none;
+      }
+    }
+    @media (max-width: 760px) {
+      .nav {
+        height: auto;
+        padding: 16px 0;
+        align-items: flex-start;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        min-height: auto;
+        padding: 120px 0 80px;
+      }
+      .section {
+        padding: 58px 0;
+      }
+      .btn-group {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+      }
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      .gallery-item,
+      .gallery-item.large {
+        grid-column: auto;
+        min-height: 290px;
+      }
+      .image-main img {
+        height: 380px;
+      }
+      .panel,
+      .card,
+      .cta {
+        padding: 24px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#" class="logo" aria-label="Rodeo Bar & Pub Startseite">
+        <span class="logo-mark">🤠</span>
+        <span>Rodeo Bar & Pub</span>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#angebote">Angebote</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#standort">Standort</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="eyebrow">🎸 Bar, Pub & Livemusik in Kölliken</span>
+        <h1>Gute Drinks. Gutes Essen. Gute Stimmung.</h1>
+        <p class="lead">
+          Willkommen im Rodeo Bar & Pub an der Hauptstrasse 136 in Kölliken.
+          Geniesse Sandwiches, Cordon Bleu, Bier, Cocktails, Sportübertragungen und Livemusik in entspannter Atmosphäre.
+        </p>
+        <div class="btn-group">
+          <a href="#standort" class="btn btn-primary">📍 Besuch planen</a>
+          <a href="tel:+41795810003" class="btn btn-secondary">📞 Jetzt anrufen</a>
+          <a href="https://wa.me/41795810003" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp</a>
+        </div>
+        <div class="hero-badges" aria-label="Ausstattung">
+          <span class="badge">♿ Barrierefreier Zugang</span>
+          <span class="badge">🅿️ Parkplatz</span>
+          <span class="badge">🌐 Kostenloses WLAN</span>
+          <span class="badge">💳 Kartenzahlung & NFC</span>
+        </div>
+      </div>
+    </section>
+    <section id="angebote" class="section">
+      <div class="container">
+        <span class="eyebrow">✨ Unsere Angebote</span>
+        <h2>Alles für einen gemütlichen Abend</h2>
+        <p class="lead">
+          Ob Feierabendbier, Abendessen mit Freunden oder ein unterhaltsamer Event - bei uns findest du unkomplizierte Pub-Atmosphäre mit herzhaftem Angebot.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon">🍔</div>
+            <h3>Essen & Getränke</h3>
+            <p>
+              Frisch zubereitete Sandwiches, Cordon Bleu, kühles Bier, Cocktails, Wein und ausgewählte Spirituosen.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎸</div>
+            <h3>Live-Unterhaltung</h3>
+            <p>
+              Regelmässig Livemusik, Quizabende, Spiele und Sportübertragungen live auf Grossbildschirm.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon">✨</div>
+            <h3>Service & Ambiente</h3>
+            <p>
+              Sitzplätze im Freien, freundlicher Tischservice, Reservierungen und bequeme Kartenzahlung.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="ueber-uns" class="section-small">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">🎯 Über uns</span>
+          <h2>Ein Pub für entspannte Abende</h2>
+          <p>
+            Das Rodeo Bar & Pub in Kölliken verbindet gemütliche Bar-Atmosphäre mit herzhaften Speisen und erfrischenden Drinks.
+            Neben Sandwiches und Cordon Bleu servieren wir Bier, Wein, Cocktails und feine Spirituosen.
+          </p>
+          <p>
+            Bei uns ist jeder willkommen - ob für einen kurzen Drink nach Feierabend, einen Abend mit Freunden oder eine Reservierung für eine Gruppe.
+            Kostenloses WLAN, moderne Zahlungsmöglichkeiten und freundlicher Service sorgen dafür, dass du dich rundum wohlfühlst.
+          </p>
+          <div class="btn-group">
+            <a href="#kontakt" class="btn btn-primary">Tisch reservieren</a>
+            <a href="#galerie" class="btn btn-secondary">Galerie ansehen</a>
+          </div>
+        </div>
+        <div class="image-stack">
+          <div class="image-main">
+            <img
+              src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=85"
+              alt="Gemütliche Bar mit Gästen und warmem Licht"
+              loading="lazy"
+            />
+          </div>
+          <div class="floating-card">
+            <strong>Gemütlich, offen, unkompliziert</strong>
+            <p>Barrierefreier Zugang, Parkplatz und eine Atmosphäre, in der sich alle willkommen fühlen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="galerie" class="section">
+      <div class="container">
+        <span class="eyebrow">📸 Einblicke</span>
+        <h2>So fühlt sich Rodeo Bar & Pub an</h2>
+        <p class="lead">
+          Warme Stimmung, gute Drinks und ein Ort zum Zusammensitzen - perfekt für Abende mit Freunden.
+        </p>
+        <div class="gallery">
+          <figure class="gallery-item large">
+            <img
+              src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1200&q=85"
+              alt="Bar mit beleuchteten Flaschen und gemütlicher Atmosphäre"
+              loading="lazy"
+            />
+            <figcaption class="gallery-label">🌟 Gemütliche Bar</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=900&q=85"
+              alt="Cocktail an einer Bar"
+              loading="lazy"
+            />
+            <figcaption class="gallery-label">🍹 Cocktails</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=900&q=85"
+              alt="Herzhaftes Essen auf einem Tisch"
+              loading="lazy"
+            />
+            <figcaption class="gallery-label">🍖 Essen</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1504509546545-e000b4a62425?auto=format&fit=crop&w=900&q=85"
+              alt="Livemusik mit Gitarre auf einer kleinen Bühne"
+              loading="lazy"
+            />
+            <figcaption class="gallery-label">🎸 Livemusik</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=85"
+              alt="Freunde stossen mit Gläsern an"
+              loading="lazy"
+            />
+            <figcaption class="gallery-label">🎉 Gute Stimmung</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section id="standort" class="section-small">
+      <div class="container">
+        <span class="eyebrow">📍 Standort & Öffnungszeiten</span>
+        <h2>Besuch uns in Kölliken</h2>
+        <div class="info-panel">
+          <div class="panel">
+            <h3>📮 Adresse</h3>
+            <p>
+              <strong>Rodeo Bar & Pub</strong><br />
+              Hauptstrasse 136<br />
+              5742 Kölliken
+            </p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <span>📍</span>
+                <div>
+                  <strong>Route planen</strong>
+                  <a href="https://maps.app.goo.gl/ZvuGcukNHntQJbK5A" target="_blank" rel="noopener">
+                    Auf Google Maps öffnen
+                  </a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span>♿</span>
+                <div>
+                  <strong>Barrierefrei</strong>
+                  <p>Rollstuhlgerechter Zugang und Parkplatz vorhanden.</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span>💳</span>
+                <div>
+                  <strong>Bezahlung</strong>
+                  <p>Debitkarte, Kreditkarte und kontaktlos via NFC möglich.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>⏰ Öffnungszeiten</h3>
+            <table class="hours-table" aria-label="Öffnungszeiten">
+              <tbody>
+                <tr>
+                  <td>Montag</td>
+                  <td>17:00 - 00:00</td>
+                </tr>
+                <tr>
+                  <td>Dienstag</td>
+                  <td>17:00 - 00:00</td>
+                </tr>
+                <tr>
+                  <td>Mittwoch</td>
+                  <td>17:00 - 00:00</td>
+                </tr>
+                <tr>
+                  <td>Donnerstag</td>
+                  <td>17:00 - 00:00</td>
+                </tr>
+                <tr>
+                  <td>Freitag</td>
+                  <td>17:00 - 02:00</td>
+                </tr>
+                <tr>
+                  <td>Samstag</td>
+                  <td>17:00 - 02:00</td>
+                </tr>
+                <tr>
+                  <td>Sonntag</td>
+                  <td>17:00 - 23:00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <div class="map-placeholder">
+            <div>
+              <h3>Hauptstrasse 136, Kölliken</h3>
+              <p>Direkt gut erreichbar - ideal für einen entspannten Abend.</p>
+              <a href="https://maps.app.goo.gl/ZvuGcukNHntQJbK5A" target="_blank" rel="noopener" class="btn btn-primary">
+                📍 Route auf Google Maps planen
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="kontakt" class="section">
+      <div class="container">
+        <div class="cta">
+          <span class="eyebrow">📞 Kontakt & Reservierung</span>
+          <h2>Reserviere deinen Tisch oder komm spontan vorbei</h2>
+          <p>
+            Hast du Fragen oder möchtest du einen Tisch für eine Gruppe reservieren?
+            Ruf uns an oder schreib uns direkt per WhatsApp.
+          </p>
+          <div class="btn-group">
+            <a href="tel:+41795810003" class="btn btn-secondary">📞 +41 79 581 00 03</a>
+            <a href="https://wa.me/41795810003" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp Nachricht</a>
+            <a href="https://maps.app.goo.gl/ZvuGcukNHntQJbK5A" target="_blank" rel="noopener" class="btn btn-secondary">📍 Route planen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Rodeo Bar & Pub</strong><br />
+        <span>Hauptstrasse 136, 5742 Kölliken</span>
+      </div>
+      <div>
+        <a href="tel:+41795810003">+41 79 581 00 03</a>
+      </div>
+      <div>
+        © Rodeo Bar & Pub
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
